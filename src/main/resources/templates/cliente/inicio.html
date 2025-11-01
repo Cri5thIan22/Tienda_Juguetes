@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;700&display=swap"
+            rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" th:href="@{/Css/Cliente/cliente.css}">
+    <title>Panel de Cliente</title>
+</head>
+<body>
+<div class="message" th:if="${Exito != null || Error != null}">
+    <div class="text successful" th:if="${Exito != null}">
+        <p th:text="${Exito}"></p>
+        <button class="close-message"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="text error" th:if="${Error != null}">
+        <p th:text="${Error}"></p>
+        <button class="close-message"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+</div>
+
+<header class="main-header">
+    <nav class="navbar">
+        <a href="#inicio" class="logo">Tienda <span>Juguetes</span></a>
+        <ul class="nav-list">
+            <li>
+                <a href="#inicio" class="nav-link active"><i class="fa-solid fa-house"></i> Inicio</a>
+            </li>
+            <li>
+                <a href="#juguetes" class="nav-link"><i class="fa-solid fa-cube"></i> Juguetes</a>
+            </li>
+            <li>
+                <a href="#nosotros" class="nav-link"><i class="fa-solid fa-users"></i> Nosotros</a>
+            </li>
+            <li>
+                <a href="#mensajes" class="nav-link"><i class="fa-solid fa-comments"></i> Mensajes</a>
+            </li>
+            <li>
+                <a href="#carrito-y-pedido" class="nav-link"><i class="fa-solid fa-shopping-bag"></i> Cartera</a>
+            </li>
+            <li>
+                <a href="#perfil" class="nav-link" id="profile-trigger"><i class="fa-solid fa-user-circle"></i>
+                    Perfil</a>
+            </li>
+        </ul>
+        <button class="hamburger-menu" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+    <div class="profile-dropdown" id="profile-dropdown">
+        <ul>
+            <li>
+                <a href="#"><i class="fa-solid fa-id-card"></i><span th:text="${usuario}"></span></a>
+            </li>
+            <li>
+                <a th:href="@{/cliente/pedidos}"><i class="fa-solid fa-box-open"></i><span>Mis Pedidos</span></a>
+            </li>
+            <li>
+                <a href="#"><i class="fa-solid fa-arrow-left"></i><span>Regresar</span></a>
+            </li>
+            <li>
+                <a th:href="@{/cliente/cerrarSesion}"><i class="fa-solid fa-right-from-bracket"></i><span>Cerrar Sesión</span></a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<main>
+
+
+    <section class="hero-section" id="inicio">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Bienvenido a <br />
+                    Tienda <span class="highlight">Juguetes</span>
+                </h1>
+                <p class="hero-description">
+                    Explora un mundo de diversión y aprendizaje. En Tienda Juguetes,
+                    la alegría de los niños es nuestra inspiración.
+                </p>
+                <a href="#juguetes" class="btn-primary">Ver Productos <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-image">
+                <img th:src="@{/Images/fondo.jpg}" alt="Niño jugando feliz con juguetes" />
+            </div>
+        </div>
+    </section>
+
+
+    <section id="juguetes" class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                Nuestros <span class="highlight">Productos</span>
+            </h2>
+            <p class="section-description">
+                Explora nuestra diversa colección de juguetes, diseñados para
+                inspirar la imaginación y el aprendizaje en cada etapa. Encuentra el
+                regalo perfecto que traerá sonrisas y momentos inolvidables.
+            </p>
+            <a href="#" class="btn-secondary">Ver Más Juguetes <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+        <div class="products-grid">
+            <article class="product-card" th:each="producto : ${listProductos}" th:data-id="${producto.id}"
+                      th:data-name="${producto.producto}" th:data-price="${producto.precio}"
+                      th:data-image="${'/'+producto.foto}"
+            >
+                <div class="product-image-wrapper">
+                    <img th:src="@{${'/'+producto.foto}}" alt="Coche de juguete de Cars">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name" th:text="${producto.producto}"></h3>
+                    <span class="product-price"
+                          th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 0, 'COMMA', 2, 'POINT')}"></span>
+                    <button class="add-to-cart-btn"><i class="fa-solid fa-cart-plus"></i> Añadir</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+
+    <section class="about-section" id="nosotros">
+        <h2 class="section-title">
+            Sobre <span class="highlight">Nosotros</span>
+        </h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <i class="fa-solid fa-bullseye icon-large"></i>
+                <h3 class="about-card-title">Misión</h3>
+                <p class="about-card-description">
+                    Ofrecer juguetes seguros y educativos que inspiren la creatividad
+                    y el desarrollo de los niños, brindando alegría a las familias.
+                </p>
+            </div>
+            <div class="about-card">
+                <i class="fa-solid fa-eye icon-large"></i>
+                <h3 class="about-card-title">Visión</h3>
+                <p class="about-card-description">
+                    Ser la juguetería líder reconocida por nuestra innovación, calidad
+                    y el impacto positivo en la infancia a nivel nacional.
+                </p>
+            </div>
+            <div class="about-card">
+                <i class="fa-solid fa-handshake-angle icon-large"></i>
+                <h3 class="about-card-title">Compromiso</h3>
+                <p class="about-card-description">
+                    Nos comprometemos con la excelencia en nuestros productos y
+                    servicios, garantizando la satisfacción total de nuestros
+                    clientes.
+                </p>
+            </div>
+            <div class="about-card">
+                <i class="fa-solid fa-heart icon-large"></i>
+                <h3 class="about-card-title">Valores</h3>
+                <p class="about-card-description">
+                    Seguridad, Innovación, Diversión, Aprendizaje, Responsabilidad y
+                    Pasión por la infancia.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="contact-section" id="mensajes">
+        <div class="contact-container">
+            <div class="contact-promo-content">
+                <h2 class="message-promo-title">¡Envíanos un mensaje!</h2>
+                <p class="message-promo-text">
+                    Califica tu experiencia dentro de nuestra plataforma, para poder
+                    mejorar.
+                </p>
+            </div>
+            <form class="contact-form">
+                <h3 class="form-title">Comparte tu opinión</h3>
+                <div class="input-group">
+                    <input type="hidden" id="contact-name" name="nombre" required
+                           placeholder="Ingresa tu nombre completo" />
+                </div>
+                <div class="input-group">
+                    <input type="hidden" id="contact-email" name="email" required placeholder="tu@correo.com" />
+                </div>
+                <div class="input-group rating-group">
+                    <label for="contact-rating">Califica tu experiencia</label>
+                    <select id="contact-rating" name="rating" required>
+                        <option value="" disabled selected>
+                            Selecciona una calificación
+                        </option>
+                        <option value="5">Excelente</option>
+                        <option value="4">Muy Bueno</option>
+                        <option value="3">Bueno</option>
+                        <option value="2">Regular</option>
+                        <option value="1">Malo</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="contact-message">Tu Mensaje</label>
+                    <textarea id="contact-message" name="mensaje" rows="5" required
+                              placeholder="Escribe tu mensaje o sugerencia aquí..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+
+    <section id="carrito-y-pedido">
+
+        <div class="checkout-details-container">
+            <h2>Detalles del Pedido</h2>
+
+            <form id="checkoutForm" th:action="@{/cliente/generarPedido}" method="post">
+
+                <div class="cart-container">
+                    <h2>Tu Carrito de Compras</h2>
+                    <ul id="cart-items">
+                    </ul>
+                    <div id="cart-total">
+                        Total: S/ <span id="total-price" name="precio">0.00</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryAddress">Dirección de Entrega:</label>
+                    <input type="text" id="deliveryAddress" name="ubicacion"
+                           placeholder="Ej: Av. Principal 123, Urb. Los Olivos" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phoneNumber">Número de Teléfono:</label>
+                    <input type="tel" id="phoneNumber" name="telefono" placeholder="Ej: 987654321" required>
+                </div>
+
+                <button type="submit" id="submit-order-btn" class="checkout-btn">Confirmar Pedido</button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Tienda Juguetes. Todos los derechos reservados.</p>
+    <div class="social-links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+</footer>
+<script th:src="@{/Js/Cliente/cliente.js}"></script>
+</body>
+</html>

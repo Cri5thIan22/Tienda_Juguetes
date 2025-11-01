@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador - Tienda Juguetes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" th:href="@{/Css/Administrador/admin_pedidos.css}">
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="navbar">
+        <a href="#inicio" class="logo">Tienda <span>Juguetes</span></a>
+        <ul class="nav-list">
+            <li>
+                <a th:href="@{/admin/panel}" class="nav-link"><i class="fa-solid fa-book"></i>Panel</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/cliente/all}" class="nav-link"><i class="fa-solid fa-users"></i> Clientes</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/productos/all}" class="nav-link"><i class="fa-solid fa-cube"></i> Juguetes</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/almacen/all}" class="nav-link"><i class="fas fa-warehouse"></i> Almacen</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/categoria/all}" class="nav-link"><i class="fas fa-tags icon-category"></i> Categoria</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/pedidos/all}" class="nav-link active"><i class="fa-solid fa-box-open"></i> Pedidos</a>
+            </li>
+            <li>
+                <a href="#perfil" class="nav-link" id="profile-trigger"><i class="fa-solid fa-user-circle"></i>
+                    Perfil</a>
+            </li>
+        </ul>
+        <button class="hamburger-menu" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+    <div class="profile-dropdown" id="profile-dropdown">
+        <ul>
+            <li>
+                <a href="#"><i class="fa-solid fa-id-card"></i><span th:text="${usuario}"></span></a>
+            </li>
+            <li>
+                <a href="#"><i class="fa-solid fa-arrow-left"></i><span>Regresar</span></a>
+            </li>
+            <li>
+                <a th:href="@{/admin/cerrarSesion}"><i class="fa-solid fa-right-from-bracket"></i><span>Cerrar Sesión</span></a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<main class="admin-section">
+    <section class="admin-container">
+        <div class="main-content">
+            <div class="data-table-panel">
+                <div class="top-bar">
+                    <h2 class="title-left">Pedidos Creados</h2>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Codigo</th>
+                            <th>Cliente</th>
+                            <th>Telefono</th>
+                            <th>Precio Total</th>
+                            <th>Ubicacion</th>
+                            <th>Cantidad Productos</th>
+                            <th>Fecha</th>
+                            <th>Detalles Productos</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="pedidos : ${listPedidos}">
+                            <td th:text="${pedidos.id}"></td>
+                            <td th:text="${pedidos.codigo}"></td>
+                            <td th:text="${pedidos.cliente.email}"></td>
+                            <td th:text="${pedidos.telefono}"></td>
+                            <td th:text="${pedidos.precio}"></td>
+                            <td th:text="${pedidos.ubicacion}"></td>
+                            <td th:text="${pedidos.productoselegidos}"></td>
+                            <td th:text="${pedidos.tiempo}"></td>
+                            <td class="action-buttons">
+                                <a th:href="@{/admin/pedidos/detalles/{id}(id=${pedidos.id})}" class="btn-action edit"><i class="fas fa-edit"></i>Ver Detalles</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+
+<script th:src="@{/Js/Administrador/admin_pedidos.js}"></script>
+</body>
+</html>

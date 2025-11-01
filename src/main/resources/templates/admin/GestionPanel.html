@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador - Tienda Juguetes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" th:href="@{/Css/Administrador/admin_panel.css}">
+</head>
+<body>
+<header class="main-header">
+    <nav class="navbar">
+        <a href="#inicio" class="logo">Tienda <span>Juguetes</span></a>
+        <ul class="nav-list">
+            <li>
+                <a th:href="@{/admin/panel}" class="nav-link active"><i class="fa-solid fa-book"></i> Panel</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/cliente/all}" class="nav-link"><i class="fa-solid fa-users"></i> Clientes</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/productos/all}" class="nav-link"><i class="fa-solid fa-cube"></i> Juguetes</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/almacen/all}" class="nav-link"><i class="fas fa-warehouse"></i> Almacen</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/categoria/all}" class="nav-link"><i class="fas fa-tags icon-category"></i> Categoria</a>
+            </li>
+            <li>
+                <a th:href="@{/admin/pedidos/all}" class="nav-link"><i class="fa-solid fa-box-open"></i> Pedidos</a>
+            </li>
+            <li>
+                <a href="#perfil" class="nav-link" id="profile-trigger"><i class="fa-solid fa-user-circle"></i>
+                    Perfil</a>
+            </li>
+        </ul>
+        <button class="hamburger-menu" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+    <div class="profile-dropdown" id="profile-dropdown">
+        <ul>
+            <li>
+                <a href="#"><i class="fa-solid fa-id-card"></i><span th:text="${usuario}"></span></a>
+            </li>
+            <li>
+                <a href="#"><i class="fa-solid fa-arrow-left"></i><span>Regresar</span></a>
+            </li>
+            <li>
+                <a th:href="@{/admin/cerrarSesion}"><i class="fa-solid fa-right-from-bracket"></i><span>Cerrar Sesión</span></a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<main class="admin-section">
+    <section class="admin-container">
+        <div class="main-content">
+            <div class="dashboard-panel">
+                <h2 class="dashboard-title">Resumen del Sistema</h2>
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <i class="fas fa-users icon-client"></i>
+                        <h3 class="card-title">Clientes Registrados</h3>
+                        <p class="card-value" id="totalClientes" th:text="${clientes}"></p>
+                        <a th:href="@{/admin/cliente/all}" class="card-link">Ver Clientes <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-robot icon-toy"></i>
+                        <h3 class="card-title">Juguetes Disponibles</h3>
+                        <p class="card-value" id="totalJuguetes" th:text="${productos}"></p>
+                        <a th:href="@{/admin/productos/all}" class="card-link">Ver Juguetes <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-box-open icon-order"></i>
+                        <h3 class="card-title">Pedidos Totales</h3>
+                        <p class="card-value" id="totalPedidos" th:text="${pedidos}"></p>
+                        <a th:href="@{/admin/pedidos/all}" class="card-link">Ver Pedidos <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-envelope icon-message"></i>
+                        <h3 class="card-title">Mensajes Recibidos</h3>
+                        <p class="card-value" id="totalMensajes">0</p>
+                        <a href="/admin/mensajes" class="card-link">Ver Mensajes <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-tags icon-category"></i>
+                        <h3 class="card-title">Categorías de Juguetes</h3>
+                        <p class="card-value" id="totalCategorias" th:text="${categorias}"></p>
+                        <a th:href="@{/admin/categoria/all}" class="card-link">Ver Categorías <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-warehouse icon-warehouse"></i>
+                        <h3 class="card-title">Almacenes Registrados</h3>
+                        <p class="card-value" id="totalAlmacenes" th:text="${almacenes}"></p>
+                        <a th:href="@{/admin/almacen/all}" class="card-link">Ver Almacenes <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="stat-card custom-label-card">
+                        <i class="fas fa-info-circle icon-custom"></i>
+                        <h3 class="card-title">Configuración Especial</h3>
+                        <p class="card-value">Ver Detalles</p>
+                        <a href="/admin/configuracion-especial" class="card-link">Ir a Configuración <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<script th:src="@{/Js/Administrador/admin_panel.js}"></script>
+</body>
+</html>

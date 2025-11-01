@@ -1,0 +1,299 @@
+/* --- Importación de Fuentes --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;700&display=swap');
+
+/* --- Variables CSS (Paleta de Colores y Tipografía) --- */
+:root {
+    /* Colores Base Neutros y Cálidos */
+    --color-background-primary: #F8F4E3;
+    --color-background-secondary: #EADDCD;
+    --color-text-dark: #3F3C3B;
+    --color-text-medium: #706F6F;
+    --color-border-light: #D1CDC4;
+    --color-hover-bg: #F0E8D7;
+    --color-accent-teal: #4A8C81;
+    --color-accent-gold: #BC9D6B;
+    --color-accent-dark-gold: #A1825B;
+
+    /* Colores de Texto */
+    --color-text-light: #FFFFFF;
+    --color-highlight: var(--color-accent-teal);
+
+    /* Estados */
+    --color-error: #D9534F;
+    --color-success: #5CB85C;
+
+    /* Fuentes */
+    --font-primary: 'Montserrat', sans-serif;
+    --font-heading: 'Roboto Slab', serif;
+
+    /* Sombra por defecto */
+    --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
+    --shadow-strong: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-primary);
+    line-height: 1.6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background-secondary);
+    height: 100%;
+    color: var(--color-text-dark);
+    overflow-x: hidden;
+    position: relative;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.main-header {
+    position: fixed;
+    width: 95%;
+    max-width: 1400px;
+    padding: 1rem 2rem;
+    backdrop-filter: blur(10px);
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50px;
+    background-color: rgba(248, 244, 227, 0.85);
+    border: 1px solid rgba(209, 205, 196, 0.5);
+    box-shadow: var(--shadow-medium);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.main-header .logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+.main-header .logo span {
+    color: var(--color-accent-teal);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.nav-list {
+    display: flex;
+    gap: 2.5rem;
+    margin: 0 auto;
+}
+
+.nav-list a {
+    position: relative;
+    color: var(--color-text-medium);
+    font-weight: 500;
+    padding: 8px 0;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-list a i {
+    margin-right: 8px;
+}
+
+.nav-list a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-accent-teal);
+    transition: width 0.3s ease-out;
+}
+
+.nav-list a:hover {
+    color: var(--color-accent-teal);
+    transform: translateY(-2px);
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+}
+
+.nav-list a.active {
+    color: var(--color-accent-teal);
+    font-weight: 700;
+    transform: translateY(-2px);
+}
+
+.nav-list a.active::after {
+    width: 100%;
+    background-color: var(--color-accent-teal);
+}
+
+.hamburger-menu {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--color-text-dark);
+    cursor: pointer;
+    z-index: 1001;
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 20px;
+    background-color: var(--color-background-primary);
+    border-radius: 10px;
+    box-shadow: var(--shadow-medium);
+    overflow: hidden;
+    min-width: 180px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    z-index: 999;
+}
+
+.profile-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.profile-dropdown ul li a {
+    display: block;
+    align-items: center;
+    padding: 12px 20px;
+    color: var(--color-text-dark);
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.profile-dropdown ul li a i {
+    margin-right: 10px;
+    color: var(--color-accent-teal);
+}
+
+.profile-dropdown ul li a:hover {
+    background-color: var(--color-hover-bg);
+    color: var(--color-accent-dark-gold);
+}
+
+.dashboard-panel {
+    background-color: var(--color-background-primary);
+    border-radius: 15px;
+    box-shadow: var(--shadow-light);
+    padding: 25px;
+    margin-top: 120px;
+}
+
+.dashboard-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--color-text-dark);
+    margin-bottom: 35px;
+    text-align: center;
+    border-bottom: 2px solid var(--color-border-light);
+    padding-bottom: 15px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.stat-card {
+    background-color: var(--color-background-secondary);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+    text-align: center;
+    display: flex;
+    height: 350px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--color-border-light);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-medium);
+}
+
+.stat-card i {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: var(--color-accent-teal);
+}
+
+/* Colores específicos para iconos (opcional, para diferenciarlos visualmente) */
+.icon-client { color: #5CB85C; /* Verde para clientes */ }
+.icon-toy { color: #BC9D6B; /* Dorado para juguetes */ }
+.icon-order { color: #007bff; /* Azul para pedidos */ }
+.icon-message { color: #D9534F; /* Rojo para mensajes */ }
+.icon-category { color: #6c757d; /* Gris para categorías */ }
+.icon-warehouse { color: #ffc107; /* Amarillo para almacenes */ }
+.icon-custom { color: #17a2b8; /* Cyan para la etiqueta personalizable */ }
+
+
+.stat-card .card-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-text-dark);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.stat-card .card-value {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-accent-gold);
+    margin-bottom: 25px;
+}
+
+.stat-card .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-accent-teal);
+    font-weight: 600;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.stat-card .card-link:hover {
+    color: var(--color-accent-dark-gold);
+    transform: translateX(5px);
+}
+
+.stat-card .card-link i {
+    font-size: 1rem;
+    margin-bottom: 0;
+}
